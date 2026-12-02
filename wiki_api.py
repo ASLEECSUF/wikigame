@@ -43,4 +43,19 @@ def disambiguous(title):
     return any("disambiguation pages" in c for c in categories)
 
 def print_redirects(title):
-    return wiki.backlinks(wiki.page(title), blfilterredir="redirects", blnamespace = 0)
+    key = f"__redirects__:{title}"
+    if key in cache:
+        return cache[key]
+    links = wiki.backlinks(wiki.page(title), blfilterredir="redirects", blnamespace = 0)
+    cache[key] = links
+    save_cache()
+    return links
+
+def print_summary(title):
+    key = f"__summaries__:{title}"
+    if key in cache:
+        return cache[key]
+    summary = wiki.page(title).summary
+    cache[key] = summary
+    save_cache()
+    return summary

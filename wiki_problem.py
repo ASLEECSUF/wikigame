@@ -4,7 +4,7 @@ from aima.search import Problem, astar_search
 from sentence_transformers import SentenceTransformer, util
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-from wiki_api import print_links, disambiguous, print_redirects, print_back_links
+from wiki_api import print_links, disambiguous, print_redirects, print_back_links, print_summary
 
 LIMIT = 200 #budget/number of actions
 START = "United States"
@@ -16,9 +16,9 @@ class WikiGame(Problem):
         super().__init__(start, target)
         self.fetches = 0
         self.budget = budget
-        self.target_vec = model.encode(target, convert_to_tensor = True)
+        self.target_vec = model.encode(f"{target}. {print_summary(target)}", convert_to_tensor = True)
         redirects = print_redirects(target)
-        self.goal_aliases = { target } | set(redirects.keys())
+        self.goal_aliases = { target } | set(print_redirects(target))
         self.backlinks = set(print_back_links(target))
         self.scores = {}
 
@@ -30,12 +30,12 @@ class WikiGame(Problem):
         new = [l for l in links if l not in self.scores]
         if new:
            sims = util.cos_sim(model.encode(new, convert_to_tensor = True), self.target_vec).squeeze(1)
+           self.scores.update(zip(new, (1 - sims).tolist()))
            for l in new:
                if l in self.backlinks:
                    self.scores[l] *= 0.1
                if l in self.goal_aliases:
                    self.scores[l] = 0.0
-           self.scores.update(zip(new, (1 - sims).tolist()))
         return links
 
     def result(self, state, action):
