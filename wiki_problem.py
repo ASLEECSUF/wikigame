@@ -29,11 +29,17 @@ class WikiGame(Problem):
         new = [l for l in links if l not in self.scores]
         if new:
            sims = util.cos_sim(model.encode(new, convert_to_tensor = True), self.target_vec).squeeze(1)
+           for l in new:
+               if l in self.goal_aliases:
+                   self.scores[l] = 0.0
            self.scores.update(zip(new, (1 - sims).tolist()))
         return links
 
     def result(self, state, action):
         return action
+
+    def goal_test(self, state):
+        return state in self.goal_aliases
 
     def h(self, node):
         return self.scores.get(node.state, 1.0)
