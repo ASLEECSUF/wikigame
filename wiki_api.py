@@ -1,23 +1,37 @@
+import json, os
 import wikipediaapi
 
 wiki = wikipediaapi.Wikipedia(user_agent='wikigame (aslee@csuf.fullerton.edu)', language='en')
 
-page_py = wiki.page('Python_(programming_language)')
+# set up cache and connection
+CACHE_FILE = "cache/links.json"
+os.makedirs("cache", exist_ok=True)
+cache = json.load(open(CACHE_FILE, encoding="utf-8")) if os.path.exists(CACHE_FILE) else {}
+
+# save cache
+def save_cache():
+    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+        json.dump(cache, f)
 
 # checking if exists: print("Page - Exists: %s" % page_py.exists())
 # print("Page - Exists: %s" % page_missing.exists())
+def page_exists(page):
+    return page.exists()
 
-# get links FROM the page:
-def print_links(page):
-    links = wiki.links(page, plnamespace=0) #exclude wiki specific pages
-    for title in sorted(links.keys()):
-        print("%s: %s" % (title, links[title]))
+# get links FROM the page, check cache first:
+def print_links(title):
+    if title in cache:
+        return cache[title]
+    page = wiki.page(title)
+    links = list(wiki.links(page, plnamespace=0).keys()) #exclude wiki specific pages
+    cache[title] = links
+    save_cache()
+    return links
 
 def print_back_links(page):
     links = wiki.backlinks(page, plnamespace=0)
     for title in sorted(links.keys()):
         print("%s: %s" % (title, links[title]))
 
-test_page = wiki.page("United States")
-print_links(test_page)
-print_back_links(test_page)
+links = print_links("United States")
+print(len(links), links[:10])
