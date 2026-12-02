@@ -32,3 +32,7 @@ def print_back_links(page):
     links = wiki.backlinks(page, plnamespace=0)
     for title in sorted(links.keys()):
         print("%s: %s" % (title, links[title]))
+
+def disambiguous(title):
+    categories = wiki.page(title).categories
+    return any("disambiguation pages" in c for c in categories)

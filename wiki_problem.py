@@ -4,7 +4,7 @@ from aima.search import Problem, astar_search
 from sentence_transformers import SentenceTransformer, util
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-from wiki_api import print_links
+from wiki_api import print_links, disambiguous
 
 LIMIT = 200 #budget/number of actions
 START = "United States"
@@ -37,6 +37,9 @@ class WikiGame(Problem):
         return self.scores.get(node.state, 1.0)
 
 if __name__ == "__main__":
+    if(disambiguous(TARGET)):
+        print("Target is disambiguous; use a specific article title instead")
+        sys.exit(1)
     prob = WikiGame(START, TARGET)
     node = astar_search(prob, h=lambda n: HEURISTICWEIGHT * prob.h(n), display = True)
     print(node.path_states() if node else "no path | fetches: ", prob.fetches)
