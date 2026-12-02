@@ -10,7 +10,7 @@ from wiki_api import print_links, disambiguous, print_redirects, print_back_link
 LIMIT = 200 #budget/number of actions
 START = "United States"
 TARGET = "Chilean cruiser Esmeralda (1883)"
-HEURISTICWEIGHT = 10
+HEURISTICWEIGHT = 20
 
 class WikiGame(Problem):
     def __init__(self, start, target, budget=LIMIT):

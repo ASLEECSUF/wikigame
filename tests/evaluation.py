@@ -7,7 +7,7 @@ from aima.search import astar_search, best_first_graph_search
 from wiki_api import save_cache
 
 
-WEIGHTS = [5, 10, 20, 50]
+WEIGHTS = [20]
 INCLUDE_GREEDY = True
 
 VARIANTS = {}

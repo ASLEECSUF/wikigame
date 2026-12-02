@@ -13,7 +13,7 @@ def random_titles(n):
                 titles.append(t)
     return titles[:n]
 
-N = 10
+N = 30
 titles = random_titles(2 * N)
 pairs = [(titles[i], titles[i + N]) for i in range(N)]
 with open(os.path.join(HERE, "pairs.json"), "w", encoding="utf-8") as f:
