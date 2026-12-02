@@ -7,6 +7,8 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 from wiki_api import print_links
 
 LIMIT = 200 #budget/number of actions
+START = "United States"
+TARGET = "Target"
 
 class WikiGame(Problem):
     def __init__(self, start, target, budget=LIMIT):
@@ -34,6 +36,6 @@ class WikiGame(Problem):
         return self.scores.get(node.state, 1.0)
 
 if __name__ == "__main__":
-    prob = WikiGame("United States", "Alaska")
-    node = astar_search(prob, display = True)
+    prob = WikiGame(START, TARGET)
+    node = astar_search(prob, h=lambda n: 10 * prob.h(n), display = True)
     print(node.path_states() if node else "no path | fetches: ", prob.fetches)
