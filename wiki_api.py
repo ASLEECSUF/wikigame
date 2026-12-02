@@ -36,3 +36,6 @@ def print_back_links(page):
 def disambiguous(title):
     categories = wiki.page(title).categories
     return any("disambiguation pages" in c for c in categories)
+
+def print_redirects(title):
+    return wiki.backlinks(wiki.page(title), blfilterredir="redirects", blnamespace = 0)

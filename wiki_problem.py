@@ -4,7 +4,7 @@ from aima.search import Problem, astar_search
 from sentence_transformers import SentenceTransformer, util
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-from wiki_api import print_links, disambiguous
+from wiki_api import print_links, disambiguous, print_redirects
 
 LIMIT = 200 #budget/number of actions
 START = "United States"
@@ -17,6 +17,8 @@ class WikiGame(Problem):
         self.fetches = 0
         self.budget = budget
         self.target_vec = model.encode(target, convert_to_tensor = True)
+        redirects = print_redirects(target)
+        self.goal_aliases = { target } | set(redirects.keys())
         self.scores = {}
 
     def actions(self, state):
