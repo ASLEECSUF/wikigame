@@ -13,5 +13,11 @@ def print_links(page):
     for title in sorted(links.keys()):
         print("%s: %s" % (title, links[title]))
 
+def print_back_links(page):
+    links = wiki.backlinks(page, plnamespace=0)
+    for title in sorted(links.keys()):
+        print("%s: %s" % (title, links[title]))
+
 test_page = wiki.page("United States")
 print_links(test_page)
+print_back_links(test_page)
