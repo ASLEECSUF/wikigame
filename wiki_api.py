@@ -10,11 +10,19 @@ os.makedirs(os.path.join(BASE, "cache"), exist_ok = True)
 cache = json.load(open(CACHE_FILE, encoding="utf-8")) if os.path.exists(CACHE_FILE) else {}
 
 # save cache
+import time
+
 def save_cache():
     tmp = CACHE_FILE + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(cache, f)
-    os.replace(tmp, CACHE_FILE)
+    for _ in range(10):
+        try:
+            os.replace(tmp, CACHE_FILE)
+            return
+        except PermissionError:      # file briefly locked by another program
+            time.sleep(0.2)
+    print("warning: cache save skipped (file locked); will retry next save")
 
 # get links FROM the page, check cache first:
 def print_links(title):
