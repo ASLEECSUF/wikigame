@@ -13,11 +13,6 @@ def save_cache():
     with open(CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(cache, f)
 
-# checking if exists: print("Page - Exists: %s" % page_py.exists())
-# print("Page - Exists: %s" % page_missing.exists())
-def page_exists(page):
-    return page.exists()
-
 # get links FROM the page, check cache first:
 def print_links(title):
     if title in cache:
@@ -39,8 +34,11 @@ def print_back_links(title):
     return links
 
 def disambiguous(title):
+    page = wiki.page(title)
+    if not page.exists():
+        raise ValueError(f"{title} not found; check the exact title and capitalization")
     categories = wiki.page(title).categories
-    return any("disambiguation pages" in c for c in categories)
+    return any("disambiguation pages" in c for c in page.categories)
 
 def print_redirects(title):
     key = f"__redirects__:{title}"
