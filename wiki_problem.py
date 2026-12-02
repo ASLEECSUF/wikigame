@@ -8,7 +8,7 @@ from wiki_api import print_links, disambiguous, print_redirects, print_back_link
 
 LIMIT = 200 #budget/number of actions
 START = "United States"
-TARGET = "Chilean Cruiser Esmeralda (1883)"
+TARGET = "Chilean cruiser Esmeralda (1883)"
 HEURISTICWEIGHT = 10
 
 class WikiGame(Problem):

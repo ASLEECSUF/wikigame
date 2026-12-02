@@ -44,7 +44,7 @@ def print_redirects(title):
     key = f"__redirects__:{title}"
     if key in cache:
         return cache[key]
-    links = wiki.backlinks(wiki.page(title), blfilterredir="redirects", blnamespace = 0)
+    links = list(wiki.backlinks(wiki.page(title), blfilterredir="redirects", blnamespace = 0).keys())
     cache[key] = links
     save_cache()
     return links
