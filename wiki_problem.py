@@ -1,6 +1,8 @@
 import sys
 sys.path.insert(0, "aima-python")
 from aima.search import Problem, astar_search
+from sentence_transformers import SentenceTransformer, util
+model = SentenceTransformer("all-MiniLM-L6-v2")
 
 from wiki_api import print_links
 
@@ -11,18 +13,25 @@ class WikiGame(Problem):
         super().__init__(start, target)
         self.fetches = 0
         self.budget = budget
+        self.target_vec = model.encode(target, convert_to_tensor = True)
+        self.scores = {}
 
     def actions(self, state):
         self.fetches += 1
         if self.fetches > self.budget:
             raise RuntimeError(f"fetch budget of {self.budget} exceeded")
-        return print_links(state)
+        links = print_links(state)
+        new = [l for l in links if l not in self.scores]
+        if new:
+           sims = util.cos_sim(model.encode(new, convert_to_tensor = True), self.target_vec).squeeze(1)
+           self.scores.update(zip(new, (1 - sims).tolist()))
+        return links
 
     def result(self, state, action):
         return action
 
     def h(self, node):
-        return 0 #placeholder
+        return self.scores.get(node.state, 1.0)
 
 if __name__ == "__main__":
     prob = WikiGame("United States", "Alaska")
