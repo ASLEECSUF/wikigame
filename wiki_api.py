@@ -11,8 +11,10 @@ cache = json.load(open(CACHE_FILE, encoding="utf-8")) if os.path.exists(CACHE_FI
 
 # save cache
 def save_cache():
-    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+    tmp = CACHE_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(cache, f)
+    os.replace(tmp, CACHE_FILE)
 
 # get links FROM the page, check cache first:
 def print_links(title):
