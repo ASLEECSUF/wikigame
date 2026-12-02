@@ -4,11 +4,11 @@ from aima.search import Problem, astar_search
 from sentence_transformers import SentenceTransformer, util
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-from wiki_api import print_links, disambiguous, print_redirects
+from wiki_api import print_links, disambiguous, print_redirects, print_back_links
 
 LIMIT = 200 #budget/number of actions
 START = "United States"
-TARGET = "Target"
+TARGET = "Chilean Cruiser Esmeralda (1883)"
 HEURISTICWEIGHT = 10
 
 class WikiGame(Problem):
@@ -19,6 +19,7 @@ class WikiGame(Problem):
         self.target_vec = model.encode(target, convert_to_tensor = True)
         redirects = print_redirects(target)
         self.goal_aliases = { target } | set(redirects.keys())
+        self.backlinks = set(print_back_links(target))
         self.scores = {}
 
     def actions(self, state):
@@ -30,6 +31,8 @@ class WikiGame(Problem):
         if new:
            sims = util.cos_sim(model.encode(new, convert_to_tensor = True), self.target_vec).squeeze(1)
            for l in new:
+               if l in self.backlinks:
+                   self.scores[l] *= 0.1
                if l in self.goal_aliases:
                    self.scores[l] = 0.0
            self.scores.update(zip(new, (1 - sims).tolist()))
