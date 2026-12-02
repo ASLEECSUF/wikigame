@@ -5,7 +5,7 @@ from aima.search import Problem, astar_search
 from sentence_transformers import SentenceTransformer, util
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-from wiki_api import print_links, disambiguous, print_redirects, print_back_links, print_summary
+from wiki_api import print_links, disambiguous, print_redirects, print_back_links, print_summary, save_cache
 
 LIMIT = 200 #budget/number of actions
 START = "United States"
@@ -54,3 +54,4 @@ if __name__ == "__main__":
     prob = WikiGame(START, TARGET)
     node = astar_search(prob, h=lambda n: HEURISTICWEIGHT * prob.h(n), display = True)
     print(node.path_states() if node else "no path | fetches: ", prob.fetches)
+    save_cache()

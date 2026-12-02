@@ -31,7 +31,6 @@ def print_links(title):
     page = wiki.page(title)
     links = list(wiki.links(page, plnamespace=0).keys()) #exclude wiki specific pages
     cache[title] = links
-    save_cache()
     return links
 
 def print_back_links(title):
@@ -41,7 +40,6 @@ def print_back_links(title):
     page = wiki.page(title)
     links = list(wiki.backlinks(page, blnamespace = 0, blfilterredir = "nonredirects").keys())
     cache[key] = links
-    save_cache()
     return links
 
 def disambiguous(title):
@@ -56,7 +54,6 @@ def print_redirects(title):
         return cache[key]
     links = list(wiki.backlinks(wiki.page(title), blfilterredir="redirects", blnamespace = 0).keys())
     cache[key] = links
-    save_cache()
     return links
 
 def print_summary(title):
@@ -65,5 +62,4 @@ def print_summary(title):
         return cache[key]
     summary = wiki.page(title).summary
     cache[key] = summary
-    save_cache()
     return summary
