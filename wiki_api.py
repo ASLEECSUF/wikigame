@@ -37,7 +37,6 @@ def disambiguous(title):
     page = wiki.page(title)
     if not page.exists():
         raise ValueError(f"{title} not found; check the exact title and capitalization")
-    categories = wiki.page(title).categories
     return any("disambiguation pages" in c for c in page.categories)
 
 def print_redirects(title):

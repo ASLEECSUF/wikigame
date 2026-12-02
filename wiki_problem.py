@@ -17,7 +17,6 @@ class WikiGame(Problem):
         self.fetches = 0
         self.budget = budget
         self.target_vec = model.encode(f"{target}. {print_summary(target)}", convert_to_tensor = True)
-        redirects = print_redirects(target)
         self.goal_aliases = { target } | set(print_redirects(target))
         self.backlinks = set(print_back_links(target))
         self.scores = {}
