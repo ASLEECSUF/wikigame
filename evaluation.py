@@ -3,11 +3,14 @@ from wiki_problem import WikiGame           # import first: it sets up the aima 
 from aima.search import astar_search, best_first_graph_search
 from wiki_api import save_cache
 
-VARIANTS = {
-    "greedy":   lambda p: best_first_graph_search(p, f=p.h),
-    "wA* w=3":  lambda p: astar_search(p, h=lambda n: 3 * p.h(n)),
-    "wA* w=10": lambda p: astar_search(p, h=lambda n: 10 * p.h(n)),
-}
+WEIGHTS = [5, 10, 20, 50]
+INCLUDE_GREEDY = True
+
+VARIANTS = {}
+if INCLUDE_GREEDY:
+    VARIANTS["greedy"] = lambda p: best_first_graph_search(p, f=p.h)
+for w in WEIGHTS:
+    VARIANTS[f"wA* w={w}"] = lambda p, w=w: astar_search(p, h=lambda n: w * p.h(n))
 
 pairs = json.load(open("pairs.json", encoding="utf-8"))
 with open("results.csv", "w", newline="", encoding="utf-8") as f:
