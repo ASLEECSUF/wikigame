@@ -9,6 +9,7 @@ from wiki_api import print_links
 LIMIT = 200 #budget/number of actions
 START = "United States"
 TARGET = "Target"
+HEURISTICWEIGHT = 10
 
 class WikiGame(Problem):
     def __init__(self, start, target, budget=LIMIT):
@@ -37,5 +38,5 @@ class WikiGame(Problem):
 
 if __name__ == "__main__":
     prob = WikiGame(START, TARGET)
-    node = astar_search(prob, h=lambda n: 10 * prob.h(n), display = True)
+    node = astar_search(prob, h=lambda n: HEURISTICWEIGHT * prob.h(n), display = True)
     print(node.path_states() if node else "no path | fetches: ", prob.fetches)
