@@ -21,7 +21,7 @@ class WikiGame(Problem):
     def result(self, state, action):
         return action
 
-    def heuristic(self, node):
+    def h(self, node):
         return 0 #placeholder
 
 if __name__ == "__main__":

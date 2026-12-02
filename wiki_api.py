@@ -32,6 +32,3 @@ def print_back_links(page):
     links = wiki.backlinks(page, plnamespace=0)
     for title in sorted(links.keys()):
         print("%s: %s" % (title, links[title]))
-
-links = print_links("United States")
-print(len(links), links[:10])
