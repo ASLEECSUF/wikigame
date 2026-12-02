@@ -1,5 +1,6 @@
 import sys
-sys.path.insert(0, "aima-python")
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "aima-python"))
 from aima.search import Problem, astar_search
 from sentence_transformers import SentenceTransformer, util
 model = SentenceTransformer("all-MiniLM-L6-v2")

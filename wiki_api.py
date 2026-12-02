@@ -4,8 +4,9 @@ import wikipediaapi
 wiki = wikipediaapi.Wikipedia(user_agent='wikigame (aslee@csuf.fullerton.edu)', language='en')
 
 # set up cache and connection
-CACHE_FILE = "cache/links.json"
-os.makedirs("cache", exist_ok=True)
+BASE = os.path.dirname(os.path.abspath(__file__))
+CACHE_FILE = os.path.join(BASE, "cache", "links.json")
+os.makedirs(os.path.join(BASE, "cache"), exist_ok = True)
 cache = json.load(open(CACHE_FILE, encoding="utf-8")) if os.path.exists(CACHE_FILE) else {}
 
 # save cache

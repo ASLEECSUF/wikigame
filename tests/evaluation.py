@@ -1,7 +1,11 @@
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
 import csv, json, time
 from wiki_problem import WikiGame           # import first: it sets up the aima path
 from aima.search import astar_search, best_first_graph_search
 from wiki_api import save_cache
+
 
 WEIGHTS = [5, 10, 20, 50]
 INCLUDE_GREEDY = True
@@ -12,8 +16,8 @@ if INCLUDE_GREEDY:
 for w in WEIGHTS:
     VARIANTS[f"wA* w={w}"] = lambda p, w=w: astar_search(p, h=lambda n: w * p.h(n))
 
-pairs = json.load(open("pairs.json", encoding="utf-8"))
-with open("results.csv", "w", newline="", encoding="utf-8") as f:
+pairs = json.load(open(os.path.join(HERE, "pairs.json"), encoding="utf-8"))
+with open(os.path.join(HERE, "results.csv"), "w", newline="", encoding="utf-8") as f:
     out = csv.writer(f)
     out.writerow(["start", "target", "variant", "success", "clicks", "fetches", "seconds", "path"])
     for start, target in pairs:
