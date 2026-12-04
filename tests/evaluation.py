@@ -7,8 +7,8 @@ from aima.search import astar_search, best_first_graph_search
 from wiki_api import save_cache
 
 
-WEIGHTS = [20]
-INCLUDE_GREEDY = True
+WEIGHTS = [19, 20, 21]
+INCLUDE_GREEDY = False
 
 VARIANTS = {}
 if INCLUDE_GREEDY:

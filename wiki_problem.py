@@ -8,8 +8,8 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 from wiki_api import print_links, disambiguous, print_redirects, print_back_links, print_summary, save_cache
 
 LIMIT = 200 #budget/number of actions
-START = "United States"
-TARGET = "Chilean cruiser Esmeralda (1883)"
+START = ""
+TARGET = ""
 HEURISTICWEIGHT = 20
 
 class WikiGame(Problem):
@@ -24,6 +24,7 @@ class WikiGame(Problem):
 
     def actions(self, state):
         self.fetches += 1
+        print(f"Step {self.fetches}: {state}")
         if self.fetches > self.budget:
             raise RuntimeError(f"fetch budget of {self.budget} exceeded")
         links = print_links(state)
@@ -54,4 +55,5 @@ if __name__ == "__main__":
     prob = WikiGame(START, TARGET)
     node = astar_search(prob, h=lambda n: HEURISTICWEIGHT * prob.h(n), display = True)
     print(node.path_states() if node else "no path | fetches: ", prob.fetches)
+    print(f"Solution # of steps: {node.depth}")
     save_cache()
