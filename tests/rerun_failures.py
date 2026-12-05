@@ -17,6 +17,9 @@ for _, r in df[~df["success"]].iterrows():
         node = RUN[r["variant"]](p)
     except RuntimeError:
         node = None
+    path = node.path_states() if node else []
+    if node and path[-1] not in p.goal_aliases:
+        path.append(r["target"])
     print(f"{r['variant']:9} {r['start']} -> {r['target']}: "
-          f"{'OK, ' + str(len(node.path_states()) - 1) + ' clicks' if node else 'FAIL'}, {p.fetches} fetches")
+          f"{'OK, ' + str(len(path) - 1) + ' clicks' if node else 'FAIL'}, {p.fetches} fetches")
     save_cache()

@@ -7,8 +7,8 @@ from aima.search import astar_search, best_first_graph_search
 from wiki_api import save_cache
 
 
-WEIGHTS = [19, 20, 21]
-INCLUDE_GREEDY = False
+WEIGHTS = [20]
+INCLUDE_GREEDY = True
 
 VARIANTS = {}
 if INCLUDE_GREEDY:
@@ -30,6 +30,8 @@ with open(os.path.join(HERE, "results.csv"), "w", newline="", encoding="utf-8") 
                 node = None
             secs = time.time() - t
             path = node.path_states() if node else []
+            if node and path[-1] not in p.goal_aliases:
+                path.append(target)
             out.writerow([start, target, name, node is not None,
                           len(path) - 1 if node else "", p.fetches,
                           f"{secs:.1f}", " -> ".join(path)])
